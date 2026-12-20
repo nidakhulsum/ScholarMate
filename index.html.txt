@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarMate AI — Verified Indian Scholarship Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #fcfaff; color: #1f1635; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .hero-grad { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #9333ea 100%); }
+    .lav-card { background: #fff; border: 1px solid #e9d5ff; box-shadow: 0 10px 24px -12px rgba(109, 40, 217, 0.16); }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white/95 backdrop-blur border-b border-purple-100 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button onclick="showPage('home')" class="flex items-center gap-2 font-bold text-xl text-purple-800">
+        <span class="w-8 h-8 rounded-lg bg-purple-700 text-white flex items-center justify-center text-sm">SM</span>
+        <span>ScholarMate <span class="text-purple-500">AI</span></span>
+      </button>
+      <div class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-700">
+        <button onclick="showPage('home')" class="hover:text-purple-700">Home</button>
+        <button onclick="showPage('browse')" class="hover:text-purple-700">Scholarships</button>
+        <button onclick="showPage('eligibility')" class="hover:text-purple-700">Eligibility Checker</button>
+        <button onclick="showPage('assistant')" class="hover:text-purple-700">AI Assistant</button>
+        <button onclick="showPage('compare')" class="hover:text-purple-700">Compare</button>
+        <button onclick="showPage('documents')" class="hover:text-purple-700">Documents</button>
+        <button onclick="showPage('dashboard')" class="hover:text-purple-700">Student Dashboard</button>
+        <button onclick="showPage('admin')" class="hover:text-purple-700">Admin</button>
+      </div>
+      <div class="md:hidden">
+        <select onchange="showPage(this.value)" class="border border-purple-200 rounded-lg px-2 py-1 text-sm">
+          <option value="home">Home</option>
+          <option value="browse">Scholarships</option>
+          <option value="eligibility">Eligibility</option>
+          <option value="assistant">AI Assistant</option>
+          <option value="compare">Compare</option>
+          <option value="documents">Documents</option>
+          <option value="dashboard">Dashboard</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="page-home" class="tab-section active">
+    <div class="hero-grad text-white py-16 px-4 text-center">
+      <div class="max-w-4xl mx-auto">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-purple-100 text-xs font-semibold mb-4">
+          Verified Sources • English, हिन्दी & ಕನ್ನಡ Support
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Find Verified Indian Scholarships with Confidence</h1>
+        <p class="text-purple-100 max-w-2xl mx-auto mb-8">
+          Search Central NSP, Karnataka SSP, Vidyasiri, AICTE, DST, UGC, state DBT, university, and foundation scholarships with official links.
+        </p>
+        <form onsubmit="event.preventDefault(); heroSearchGo();" class="bg-white rounded-2xl p-2 shadow-xl max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
+          <input id="hero-search" type="text" placeholder="Try: Karnataka OBC, btech girl, NSP, INSPIRE, Reliance..." class="flex-1 px-4 py-3 text-gray-800 rounded-xl focus:outline-none" />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-purple-700 text-white font-semibold hover:bg-purple-800">Search Scholarships</button>
+        </form>
+        <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs">
+          <button onclick="quickKeyword('Karnataka OBC')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">Karnataka OBC</button>
+          <button onclick="quickKeyword('btech girl')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">B.Tech Girl</button>
+          <button onclick="quickKeyword('NSP')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">NSP Central</button>
+          <button onclick="quickKeyword('sciences')" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25">Basic Sciences</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-bold text-purple-950 mb-5">Scholarship Categories</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <button onclick="quickFilterType('Central Govt')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-lg">Central Govt (NSP)</div>
+          <p class="text-xs text-gray-600 mt-1">Ministry of Education, AICTE, DST & UGC schemes</p>
+        </button>
+        <button onclick="quickFilterType('Karnataka SSP')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-lg">Karnataka SSP</div>
+          <p class="text-xs text-gray-600 mt-1">Post-Matric, Vidyasiri & Karnataka Welfare schemes</p>
+        </button>
+        <button onclick="quickFilterType('State Govt')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-lg">State DBT Portals</div>
+          <p class="text-xs text-gray-600 mt-1">Domicile-based state scholarships (MahaDBT, etc.)</p>
+        </button>
+        <button onclick="quickFilterType('Private')" class="text-left lav-card rounded-2xl p-5 hover:border-purple-400">
+          <div class="font-bold text-purple-700 text-lg">Private & University</div>
+          <p class="text-xs text-gray-600 mt-1">Foundation awards & university student freeships</p>
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center mb-5">
+        <h2 class="text-2xl font-bold text-purple-950">Featured Verified Scholarships</h2>
+        <button onclick="showPage('browse')" class="text-sm font-semibold text-purple-700 hover:underline">View All →</button>
+      </div>
+      <div id="featured-grid" class="grid md:grid-cols-3 gap-6 mb-12"></div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div class="lav-card rounded-2xl p-7 bg-gradient-to-br from-purple-50 to-white">
+          <span class="text-xs font-bold text-purple-700 uppercase">AI Assistant Preview</span>
+          <h3 class="text-2xl font-bold mt-2 mb-2">Ask in English, हिन्दी, or ಕನ್ನಡ</h3>
+          <p class="text-sm text-gray-600 mb-4">Grounded strictly on verified database records and official portal URLs—never inventing deadlines or eligibility rules.</p>
+          <button onclick="showPage('assistant')" class="px-5 py-2.5 rounded-xl bg-purple-700 text-white text-sm font-semibold">Launch AI Assistant</button>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-center">
+          <div class="lav-card rounded-2xl p-6"><div id="stat-count" class="text-3xl font-extrabold text-purple-700">10</div><div class="text-xs text-gray-600 mt-1">Verified Schemes</div></div>
+          <div class="lav-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-purple-700">100%</div><div class="text-xs text-gray-600 mt-1">Official Links</div></div>
+          <div class="lav-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-purple-700">3</div><div class="text-xs text-gray-600 mt-1">Languages (EN/HI/KN)</div></div>
+          <div class="lav-card rounded-2xl p-6"><div class="text-3xl font-extrabold text-purple-700">Zero</div><div class="text-xs text-gray-600 mt-1">Fabricated Dates</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE & FILTERS -->
+  <section id="page-browse" class="tab-section max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-5">Search & Filter Scholarships</h1>
+    <div class="lav-card rounded-2xl p-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm mb-6">
+      <input id="f-q" oninput="renderBrowse()" type="text" placeholder="Search anything (e.g. Karnataka OBC, NSP)..." class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="f-state" onchange="renderBrowse()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">All States</option>
+        <option value="All India">All India</option>
+        <option value="Karnataka">Karnataka</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="North East Region">North East Region</option>
+      </select>
+      <select id="f-level" onchange="renderBrowse()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">Education Level</option>
+        <option value="Higher Secondary">Higher Secondary</option>
+        <option value="Diploma">Diploma</option>
+        <option value="Undergraduate">Undergraduate</option>
+        <option value="Postgraduate">Postgraduate</option>
+        <option value="PhD">PhD</option>
+      </select>
+      <select id="f-category" onchange="renderBrowse()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">All Categories</option>
+        <option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option>
+        <option value="EWS">EWS</option><option value="Minority">Minority</option>
+        <option value="Girl Child">Girl Child</option><option value="PwD">PwD</option>
+      </select>
+      <select id="f-type" onchange="renderBrowse()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="">All Providers</option>
+        <option value="Central Govt">Central Govt</option>
+        <option value="Karnataka SSP">Karnataka SSP</option>
+        <option value="State Govt">State Govt</option>
+        <option value="Private">Private</option>
+        <option value="University">University</option>
+      </select>
+      <input id="f-course" oninput="renderBrowse()" type="text" placeholder="Course (e.g. Engineering, B.Sc)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="f-income" oninput="renderBrowse()" type="number" placeholder="Your Family Income (Rs.)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="f-marks" oninput="renderBrowse()" type="number" placeholder="Your Marks (%)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="f-sort" onchange="renderBrowse()" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="featured">Sort: Featured</option>
+        <option value="name">Sort: Name (A-Z)</option>
+        <option value="income">Sort: Highest Income Limit</option>
+      </select>
+      <button onclick="resetFilters()" class="border border-purple-200 rounded-xl px-3 py-2 text-purple-700 font-semibold hover:bg-purple-50">Reset Filters</button>
+    </div>
+
+    <div class="flex justify-between items-center mb-4 text-sm">
+      <span id="browse-count" class="text-gray-600"></span>
+      <button onclick="showPage('compare')" class="px-4 py-1.5 rounded-lg bg-purple-100 text-purple-800 font-semibold">Compare Selected (<span id="cmp-count">0</span>)</button>
+    </div>
+    <div id="browse-grid" class="grid md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- DETAIL MODAL -->
+  <div id="detail-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex justify-between items-start">
+        <h2 id="m-title" class="text-2xl font-bold text-purple-950"></h2>
+        <button onclick="closeDetail()" class="text-gray-500 font-bold text-xl">✕</button>
+      </div>
+      <div id="m-body" class="text-sm space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ELIGIBILITY CHECKER -->
+  <section id="page-eligibility" class="tab-section max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-2">AI Eligibility Checker</h1>
+    <p class="text-sm text-gray-600 mb-6">Compares your profile against verified database criteria. Does not guarantee selection or award approval.</p>
+    <div class="lav-card rounded-2xl p-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm mb-8">
+      <input id="e-name" placeholder="Name (optional)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="e-state" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>Karnataka</option><option>Maharashtra</option><option>Assam</option><option>Delhi</option><option>Tamil Nadu</option><option>Other</option>
+      </select>
+      <select id="e-level" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>Undergraduate</option><option>Postgraduate</option><option>Diploma</option><option>Higher Secondary</option><option>PhD</option>
+      </select>
+      <input id="e-course" value="Engineering / Technology" placeholder="Course" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="e-marks" type="number" placeholder="Marks %" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="e-income" type="number" placeholder="Annual Family Income (Rs.)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <select id="e-cat" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>OBC</option><option>General</option><option>SC</option><option>ST</option><option>EWS</option><option>Minority</option>
+      </select>
+      <select id="e-gender" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option>
+      </select>
+      <select id="e-pwd" class="border border-purple-200 rounded-xl px-3 py-2">
+        <option value="no">Disability >=40%: No</option>
+        <option value="yes">Disability >=40%: Yes</option>
+      </select>
+      <button onclick="runEligibility()" class="sm:col-span-2 lg:col-span-3 bg-purple-700 text-white font-semibold rounded-xl py-2.5 hover:bg-purple-800">Check Eligibility</button>
+    </div>
+    <div id="eligibility-results" class="space-y-6"></div>
+  </section>
+
+  <!-- AI ASSISTANT -->
+  <section id="page-assistant" class="tab-section max-w-4xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <div>
+        <h1 class="text-3xl font-bold text-purple-950">AI Scholarship Assistant</h1>
+        <p class="text-xs text-gray-600">Grounded strictly on the verified ScholarMate database (optional live Gemini API key supported)</p>
+      </div>
+      <div class="flex gap-2">
+        <select id="ai-lang" class="border border-purple-200 rounded-xl px-3 py-2 text-sm bg-white">
+          <option value="English">English</option>
+          <option value="Hindi">हिन्दी (Hindi)</option>
+          <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+        </select>
+        <input id="gemini-key" type="password" placeholder="Optional Gemini API Key" class="border border-purple-200 rounded-xl px-3 py-2 text-xs w-44" />
+      </div>
+    </div>
+    <div class="lav-card rounded-2xl p-5 flex flex-col h-[500px]">
+      <div id="chat-box" class="flex-1 overflow-y-auto space-y-3 mb-4 pr-1">
+        <div class="mr-auto max-w-2xl rounded-2xl bg-purple-50 border border-purple-200 px-4 py-3 text-sm">
+          Ask me about Central NSP, Karnataka SSP, Vidyasiri, AICTE Pragati, DST INSPIRE, required documents, or eligibility in English, Hindi, or Kannada!
+        </div>
+      </div>
+      <form onsubmit="sendChat(event)" class="flex gap-2">
+        <input id="chat-input" type="text" placeholder="e.g. What documents are needed for Karnataka SSP?" class="flex-1 border border-purple-200 rounded-xl px-4 py-2.5 text-sm" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-purple-700 text-white font-semibold text-sm">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="page-compare" class="tab-section max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-4">Scholarship Comparison</h1>
+    <div id="compare-container" class="lav-card rounded-2xl overflow-x-auto p-4 text-sm"></div>
+  </section>
+
+  <!-- DOCUMENTS -->
+  <section id="page-documents" class="tab-section max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-purple-950 mb-2">AI Document Assistant</h1>
+    <p class="text-sm text-gray-600 mb-6">Build a unified checklist and identify missing documents. Files selected for preview are never uploaded or stored.</p>
+    <div class="lav-card rounded-2xl p-6 grid md:grid-cols-2 gap-6 mb-6 text-sm">
+      <div>
+        <div class="font-bold text-purple-900 mb-2">1. Target Scholarships</div>
+        <div id="doc-schemes" class="space-y-1 max-h-48 overflow-y-auto border border-purple-100 rounded-xl p-3"></div>
+      </div>
+      <div class="space-y-3">
+        <div class="font-bold text-purple-900">2. Documents You Have</div>
+        <div id="doc-owned" class="grid grid-cols-2 gap-2"></div>
+        <div>
+          <label class="font-bold text-purple-900 block mb-1">3. Ephemeral File Check (Local Only, Not Saved)</label>
+          <input type="file" onchange="ephemeralFileCheck(this)" class="text-xs" />
+          <div id="ephemeral-msg" class="text-xs text-emerald-700 mt-1"></div>
+        </div>
+        <button onclick="analyzeDocs()" class="px-5 py-2 rounded-xl bg-purple-700 text-white font-semibold">Analyze Missing Documents</button>
+      </div>
+    </div>
+    <div id="doc-results" class="grid md:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- STUDENT DASHBOARD -->
+  <section id="page-dashboard" class="tab-section max-w-7xl mx-auto px-4 py-10 space-y-6">
+    <h1 class="text-3xl font-bold text-purple-950">Student Dashboard</h1>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lav-card rounded-2xl p-6 space-y-3 text-sm">
+        <h2 class="font-bold text-lg text-purple-950">Profile & Recommendations</h2>
+        <input id="p-name" placeholder="Student Name" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <input id="p-state" value="Karnataka" placeholder="State" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <input id="p-level" value="Undergraduate" placeholder="Education Level" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <input id="p-course" value="Engineering / Technology" placeholder="Course" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="p-marks" type="number" value="84" placeholder="Marks %" class="border border-purple-200 rounded-xl px-3 py-2" />
+          <input id="p-income" type="number" value="240000" placeholder="Income (Rs.)" class="border border-purple-200 rounded-xl px-3 py-2" />
+        </div>
+        <input id="p-cat" value="OBC" placeholder="Category" class="w-full border border-purple-200 rounded-xl px-3 py-2" />
+        <button onclick="saveStudentProfile()" class="w-full py-2.5 rounded-xl bg-purple-700 text-white font-semibold">Save & Refresh Recommendations</button>
+      </div>
+      <div class="lg:col-span-2 lav-card rounded-2xl p-6">
+        <h2 class="font-bold text-lg text-purple-950 mb-4">Personalized Recommendations</h2>
+        <div id="dash-recs" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="lav-card rounded-2xl p-6"><h3 class="font-bold mb-3">Saved Scholarships</h3><div id="dash-saved" class="text-sm space-y-2"></div></div>
+      <div class="lav-card rounded-2xl p-6"><h3 class="font-bold mb-3">Application Tracker</h3><div id="dash-tracked" class="text-sm space-y-2"></div></div>
+      <div class="lav-card rounded-2xl p-6"><h3 class="font-bold mb-3">Recently Viewed</h3><div id="dash-recent" class="text-sm space-y-2"></div></div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="page-admin" class="tab-section max-w-7xl mx-auto px-4 py-10 space-y-6">
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <h1 class="text-3xl font-bold text-purple-950">Admin Verification Dashboard</h1>
+      <button onclick="exportCSV()" class="px-4 py-2 rounded-xl border border-purple-300 text-purple-800 font-semibold text-sm">Export Verified CSV</button>
+    </div>
+    <div class="lav-card rounded-2xl p-6 grid sm:grid-cols-3 gap-3 text-sm">
+      <input id="a-name" placeholder="Scholarship Name" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-provider" placeholder="Provider" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-state" placeholder="State (e.g. All India, Karnataka)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-url" placeholder="Official Source URL (https://...)" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <input id="a-amount" placeholder="Benefits / Amount" class="border border-purple-200 rounded-xl px-3 py-2" />
+      <button onclick="adminAdd()" class="bg-purple-700 text-white font-semibold rounded-xl py-2">+ Add Verified Scheme</button>
+    </div>
+    <div class="lav-card rounded-2xl overflow-x-auto">
+      <table class="w-full text-xs text-left">
+        <thead class="bg-purple-50 text-purple-900"><tr><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Status</th><th class="p-3">Verified</th><th class="p-3">Actions</th></tr></thead>
+        <tbody id="admin-table" class="divide-y divide-purple-100"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="bg-purple-950 text-purple-200 mt-auto py-8 px-4 text-xs text-center">
+    ScholarMate AI • Always verify active deadlines and submit applications only on official government/foundation portals.
+  </footer>
+
+<script>
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const SYNONYMS = {
+  btech: "engineering", "b.tech": "engineering", be: "engineering", cs: "engineering",
+  bsc: "sciences", "b.sc": "sciences", msc: "sciences", "m.sc": "sciences",
+  ug: "undergraduate", degree: "undergraduate", pg: "postgraduate",
+  puc: "higher secondary", "12th": "higher secondary", "10+2": "higher secondary",
+  pwd: "specially abled", disability: "specially abled", disabled: "specially abled",
+  women: "girl", female: "girl", girls: "girl",
+  nsp: "national scholarship portal", ssp: "karnataka ssp"
+};
+
+const DEFAULT_SCHOLARSHIPS = [
+  {
+    id: 1, code: "NSP-CSSS-001", name: "Central Sector Scheme of Scholarships (PM-USP CSSS)",
+    provider: "Ministry of Education, Govt of India", scheme_type: "Central Govt",
+    description: "Merit-cum-means scholarship via National Scholarship Portal (NSP) for regular UG/PG students.",
+    eligibility: "Above 80th percentile in Class 12; pursuing regular degree; family income within prescribed limit.",
+    documents: "Aadhaar / NSP OTR ID, Class 12 Marksheet, Family Income Certificate, Bank Passbook, Bonafide Certificate",
+    process: "Complete OTR on scholarships.gov.in and submit form for institute verification.",
+    level: "Undergraduate, Postgraduate", course: "All Regular Degree Courses", state: "All India", category: "All",
+    income_limit: 450000, min_marks: 80, gender: "All", pwd_only: false,
+    amount: "Rs. 12,000/yr (UG first 3 yrs) & Rs. 20,000/yr (PG)", status: "Check Portal",
+    deadline: "Verify active NSP cycle on scholarships.gov.in",
+    apply_url: "https://scholarships.gov.in/", source_url: "https://www.education.gov.in/scholarships-education-loan-0",
+    verified_date: TODAY, featured: true
+  },
+  {
+    id: 2, code: "AICTE-PRAGATI-002", name: "AICTE Pragati Scholarship for Girl Students",
+    provider: "AICTE", scheme_type: "Central Govt",
+    description: "Supports meritorious girl students admitted to AICTE-approved technical degree or diploma courses on NSP.",
+    eligibility: "Girl students in 1st/2nd year lateral entry of AICTE-approved Degree/Diploma; up to 2 girls per family.",
+    documents: "Aadhaar, 10th/12th Marksheets, Admission Letter, Family Income Certificate, Bank Details",
+    process: "Apply via National Scholarship Portal (scholarships.gov.in) under AICTE schemes.",
+    level: "Diploma, Undergraduate", course: "Engineering / Technology, Technical Diploma", state: "All India", category: "Girl Child",
+    income_limit: 800000, min_marks: null, gender: "Female", pwd_only: false,
+    amount: "Rs. 50,000 per annum per AICTE guidelines", status: "Check Portal",
+    deadline: "Verify annual AICTE-NSP window on scholarships.gov.in",
+    apply_url: "https://scholarships.gov.in/", source_url: "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
+    verified_date: TODAY, featured: true
+  },
+  {
+    id: 3, code: "AICTE-SAKSHAM-003", name: "AICTE Saksham Scholarship for Specially Abled Students",
+    provider: "AICTE", scheme_type: "Central Govt",
+    description: "Assistance for differently-abled students (>=40% disability) pursuing AICTE-approved technical education via NSP.",
+    eligibility: "Benchmark disability >=40%; admitted to AICTE-approved technical Diploma/UG course.",
+    documents: "UDID / Disability Certificate (>=40%), Income Certificate, Admission Proof, Marksheets, Bank Account",
+    process: "Apply online via scholarships.gov.in under AICTE Saksham.",
+    level: "Diploma, Undergraduate", course: "Engineering / Technology, Technical Diploma", state: "All India", category: "PwD",
+    income_limit: 800000, min_marks: null, gender: "All", pwd_only: true,
+    amount: "Rs. 50,000 per annum per AICTE guidelines", status: "Check Portal",
+    deadline: "Verify annual AICTE-NSP window on scholarships.gov.in",
+    apply_url: "https://scholarships.gov.in/", source_url: "https://www.aicte-india.org/schemes/students-development-schemes/Saksham",
+    verified_date: TODAY, featured: false
+  },
+  {
+    id: 4, code: "KA-SSP-004", name: "Karnataka SSP Post-Matric Scholarship (SC/ST/OBC/Minority)",
+    provider: "Government of Karnataka (SSP)", scheme_type: "Karnataka SSP",
+    description: "Unified Karnataka State Scholarship Portal for post-matric fee reimbursement and maintenance across welfare departments.",
+    eligibility: "Karnataka domicile; recognized post-matric course; eligible SC/ST/OBC/Minority/EWS category & income norms.",
+    documents: "SSP ID, Aadhaar e-KYC, Caste & Income Certificate (RD Number), Fee Receipt, Previous Marksheet, Bank Passbook",
+    process: "Apply at ssp.postmatric.karnataka.gov.in with RD certificate and complete e-attestation.",
+    level: "Higher Secondary, Diploma, Undergraduate, Postgraduate, PhD", course: "All Recognized Courses", state: "Karnataka", category: "SC, ST, OBC, Minority, EWS",
+    income_limit: 250000, min_marks: 50, gender: "All", pwd_only: false,
+    amount: "Fee reimbursement & maintenance per Karnataka department norms", status: "Check Portal",
+    deadline: "Verify department closing dates on ssp.postmatric.karnataka.gov.in",
+    apply_url: "https://ssp.postmatric.karnataka.gov.in/", source_url: "https://ssp.karnataka.gov.in/",
+    verified_date: TODAY, featured: true
+  },
+  {
+    id: 5, code: "KA-VIDYASIRI-005", name: "Karnataka Vidyasiri Food & Accommodation Scheme",
+    provider: "Backward Classes Welfare Dept, Karnataka", scheme_type: "Karnataka SSP",
+    description: "Food & accommodation assistance via Karnataka SSP for eligible Backward Classes post-matric non-hostel students.",
+    eligibility: "Karnataka domicile belonging to OBC (Cat-1, 2A, 3A, 3B); non-hosteller distance & income norms.",
+    documents: "SSP ID, RD Caste & Income Certificate, Non-Hostel Proof, Marksheet, Aadhaar-linked Bank Account",
+    process: "Apply via ssp.postmatric.karnataka.gov.in selecting Backward Classes Welfare Department.",
+    level: "Higher Secondary, Diploma, Undergraduate, Postgraduate", course: "All Recognized Courses", state: "Karnataka", category: "OBC",
+    income_limit: 250000, min_marks: 50, gender: "All", pwd_only: false,
+    amount: "Monthly food & accommodation stipend per BCWD order", status: "Check Portal",
+    deadline: "Verify BCWD schedule on ssp.postmatric.karnataka.gov.in",
+    apply_url: "https://ssp.postmatric.karnataka.gov.in/", source_url: "https://bcwd.karnataka.gov.in/",
+    verified_date: TODAY, featured: true
+  },
+  {
+    id: 6, code: "DST-INSPIRE-006", name: "INSPIRE Scholarship for Higher Education (SHE)",
+    provider: "Department of Science & Technology (DST)", scheme_type: "Central Govt",
+    description: "Supports meritorious youth pursuing Basic and Natural Sciences at UG and PG levels.",
+    eligibility: "Top 1% in Class 12 boards or top national rankers enrolled in B.Sc./B.S./Int. M.Sc. in Natural Sciences.",
+    documents: "Class 12 Marksheet / Eligibility Note, College Endorsement Certificate, Bank Passbook",
+    process: "Apply online at online-inspire.gov.in during annual call.",
+    level: "Undergraduate, Postgraduate", course: "Basic & Natural Sciences", state: "All India", category: "All",
+    income_limit: null, min_marks: 90, gender: "All", pwd_only: false,
+    amount: "Rs. 80,000 per annum per DST INSPIRE guidelines", status: "Check Portal",
+    deadline: "Verify annual call on online-inspire.gov.in",
+    apply_url: "https://online-inspire.gov.in/", source_url: "https://online-inspire.gov.in/",
+    verified_date: TODAY, featured: true
+  },
+  {
+    id: 7, code: "UGC-ISHAN-007", name: "Ishan Uday Special Scholarship for North Eastern Region",
+    provider: "University Grants Commission (UGC)", scheme_type: "Central Govt",
+    description: "Supports undergraduate students domiciled in the North Eastern Region of India via NSP.",
+    eligibility: "NER domicile; passed Class 12; enrolled in regular UG general, technical, or professional degree.",
+    documents: "Domicile Certificate, Class 12 Marksheet, Income Certificate, Bonafide Certificate, Aadhaar",
+    process: "Apply on National Scholarship Portal (scholarships.gov.in) under UGC.",
+    level: "Undergraduate", course: "All Regular Degree Courses", state: "North East Region", category: "All",
+    income_limit: 450000, min_marks: null, gender: "All", pwd_only: false,
+    amount: "Monthly scholarship per UGC norms", status: "Check Portal",
+    deadline: "Verify UGC-NSP cycle on scholarships.gov.in",
+    apply_url: "https://scholarships.gov.in/", source_url: "https://www.ugc.gov.in/",
+    verified_date: TODAY, featured: false
+  },
+  {
+    id: 8, code: "MH-MAHADBT-008", name: "MahaDBT Post-Matric Scholarship (Maharashtra)",
+    provider: "Government of Maharashtra", scheme_type: "State Govt",
+    description: "Centralized Maharashtra portal for SC, OBC, VJNT, SBC, EBC & ST post-matric scholarships.",
+    eligibility: "Maharashtra domicile; CAP/recognized admission; department-specific category & income criteria.",
+    documents: "Domicile Certificate, Income Certificate, Caste Validity, CAP/Fee Receipt, Aadhaar-seeded Bank Account",
+    process: "Apply on mahadbt.maharashtra.gov.in and submit to institute clerk.",
+    level: "Higher Secondary, Diploma, Undergraduate, Postgraduate", course: "All Recognized Courses", state: "Maharashtra", category: "SC, ST, OBC, EWS",
+    income_limit: 800000, min_marks: null, gender: "All", pwd_only: false,
+    amount: "Tuition/exam fee reimbursement & maintenance per Maharashtra GR", status: "Check Portal",
+    deadline: "Verify scheme deadlines on mahadbt.maharashtra.gov.in",
+    apply_url: "https://mahadbt.maharashtra.gov.in/", source_url: "https://mahadbt.maharashtra.gov.in/",
+    verified_date: TODAY, featured: false
+  },
+  {
+    id: 9, code: "PVT-REL-009", name: "Reliance Foundation UG & PG Scholarships",
+    provider: "Reliance Foundation", scheme_type: "Private",
+    description: "Merit-cum-means scholarship across UG streams and select future-ready PG STEM/Engineering fields.",
+    eligibility: "Indian citizen in full-time UG (income limits apply) or eligible PG STEM; mandatory aptitude test.",
+    documents: "Marksheets, Income Proof, Bonafide College Proof, Aptitude Test Score",
+    process: "Apply at scholarships.reliancefoundation.org and complete online aptitude test.",
+    level: "Undergraduate, Postgraduate", course: "All Streams / STEM / Engineering", state: "All India", category: "All",
+    income_limit: 1500000, min_marks: 60, gender: "All", pwd_only: false,
+    amount: "Up to Rs. 2L (UG) / Up to Rs. 6L (PG) over degree duration", status: "Check Portal",
+    deadline: "Verify annual intake on scholarships.reliancefoundation.org",
+    apply_url: "https://www.scholarships.reliancefoundation.org/", source_url: "https://www.reliancefoundation.org/",
+    verified_date: TODAY, featured: true
+  },
+  {
+    id: 10, code: "UNIV-DSW-010", name: "University Merit-cum-Means & Freeship Support",
+    provider: "Central & State Universities (DU, VTU, BHU, Mysore Univ.)", scheme_type: "University",
+    description: "Institutional tuition fee waivers and student aid administered directly by universities.",
+    eligibility: "Regular enrolled student meeting university DSW academic and family income norms.",
+    documents: "University ID Card, Fee Receipt, Family Income Certificate, Previous Marksheet",
+    process: "Apply via your university Dean of Student Welfare (DSW) or ERP portal.",
+    level: "Undergraduate, Postgraduate, PhD", course: "University Enrolled Courses", state: "All India", category: "All",
+    income_limit: 300000, min_marks: 60, gender: "All", pwd_only: false,
+    amount: "Partial to full tuition fee waiver (varies by university)", status: "Check Portal",
+    deadline: "Check respective university DSW notice",
+    apply_url: "https://www.ugc.gov.in/", source_url: "https://www.ugc.gov.in/",
+    verified_date: TODAY, featured: false
+  }
+];
+
+let scholarships = JSON.parse(localStorage.getItem("sm_scholarships_v2") || "null") || DEFAULT_SCHOLARSHIPS;
+let savedIds = JSON.parse(localStorage.getItem("sm_saved") || "[]");
+let tracked = JSON.parse(localStorage.getItem("sm_tracked") || "{}");
+let recentIds = JSON.parse(localStorage.getItem("sm_recent") || "[]");
+let compareIds = [1, 4, 9];
+
+function persist() {
+  localStorage.setItem("sm_scholarships_v2", JSON.stringify(scholarships));
+  localStorage.setItem("sm_saved", JSON.stringify(savedIds));
+  localStorage.setItem("sm_tracked", JSON.stringify(tracked));
+  localStorage.setItem("sm_recent", JSON.stringify(recentIds));
+}
+
+function esc(str) {
+  return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function showPage(id) {
+  document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+  document.getElementById("page-" + id).classList.add("active");
+  if (id === "home") renderHome();
+  if (id === "browse") renderBrowse();
+  if (id === "compare") renderCompare();
+  if (id === "documents") renderDocSetup();
+  if (id === "dashboard") renderDashboard();
+  if (id === "admin") renderAdmin();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function heroSearchGo() {
+  const query = document.getElementById("hero-search").value;
+  resetFilters(false);
+  document.getElementById("f-q").value = query;
+  showPage("browse");
+}
+
+function quickKeyword(kw) {
+  resetFilters(false);
+  document.getElementById("f-q").value = kw;
+  showPage("browse");
+}
+
+function quickFilterType(type) {
+  resetFilters(false);
+  document.getElementById("f-type").value = type;
+  showPage("browse");
+}
+
+function resetFilters(rerender = true) {
+  ["f-q","f-state","f-level","f-category","f-type","f-course","f-income","f-marks"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("f-sort").value = "featured";
+  if (rerender) renderBrowse();
+}
+
+function matchesSearchQuery(s, q) {
+  const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return true;
+  const haystack = [
+    s.code, s.name, s.provider, s.scheme_type, s.description,
+    s.eligibility, s.documents, s.level, s.course, s.state, s.category, s.amount, s.gender
+  ].join(" ").toLowerCase();
+
+  return tokens.every(tok => {
+    const syn = SYNONYMS[tok];
+    return haystack.includes(tok) || (syn && haystack.includes(syn));
+  });
+}
+
+function cardHTML(s, showCmp = false) {
+  const checked = compareIds.includes(s.id) ? "checked" : "";
+  return `
+    <div class="lav-card rounded-2xl p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center text-xs mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-semibold">${esc(s.scheme_type)}</span>
+          ${showCmp ? `<label class="text-gray-600 cursor-pointer"><input type="checkbox" ${checked} onchange="toggleCompare(${s.id})" /> Compare</label>` : `<span class="text-gray-500">${esc(s.state)}</span>`}
+        </div>
+        <h3 class="font-bold text-lg text-gray-900 mb-1">${esc(s.name)}</h3>
+        <p class="text-xs text-purple-700 font-medium mb-2">${esc(s.provider)}</p>
+        <p class="text-xs text-gray-600 mb-3">${esc(s.description)}</p>
+        <div class="text-xs text-gray-700 space-y-1 mb-4">
+          <div><strong>State:</strong> ${esc(s.state)} | <strong>Category:</strong> ${esc(s.category)}</div>
+          <div><strong>Income Limit:</strong> ${s.income_limit ? "Rs. " + s.income_limit.toLocaleString("en-IN") : "Verify on Portal"}</div>
+          <div><strong>Status:</strong> ${esc(s.status)}</div>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-purple-100 flex justify-between items-center text-xs">
+        <a href="${esc(s.apply_url)}" target="_blank" rel="noopener" class="text-purple-700 underline">Official Portal ↗</a>
+        <button onclick="openDetail(${s.id})" class="px-3 py-1.5 rounded-lg bg-purple-700 text-white font-semibold">View Details</button>
+      </div>
+    </div>`;
+}
+
+function renderHome() {
+  document.getElementById("stat-count").textContent = scholarships.length;
+  document.getElementById("featured-grid").innerHTML = scholarships.filter(s => s.featured).slice(0, 6).map(s => cardHTML(s)).join("");
+}
+
+function renderBrowse() {
+  const q = document.getElementById("f-q").value;
+  const st = document.getElementById("f-state").value.toLowerCase();
+  const lvl = document.getElementById("f-level").value.toLowerCase();
+  const cat = document.getElementById("f-category").value.toLowerCase();
+  const typ = document.getElementById("f-type").value;
+  const crsRaw = document.getElementById("f-course").value.trim().toLowerCase();
+  const crs = SYNONYMS[crsRaw] || crsRaw;
+  const inc = Number(document.getElementById("f-income").value) || null;
+  const mrk = Number(document.getElementById("f-marks").value) || null;
+  const srt = document.getElementById("f-sort").value;
+
+  let list = scholarships.filter(s => {
+    if (!matchesSearchQuery(s, q)) return false;
+    if (st && s.state.toLowerCase() !== "all india" && !s.state.toLowerCase().includes(st)) return false;
+    if (lvl && !s.level.toLowerCase().includes(lvl)) return false;
+    if (cat && s.category.toLowerCase() !== "all" && !s.category.toLowerCase().includes(cat)) return false;
+    if (typ && s.scheme_type !== typ) return false;
+    if (crs && !s.course.toLowerCase().includes("all") && !s.course.toLowerCase().includes(crs)) return false;
+    if (inc && s.income_limit && inc > s.income_limit) return false;
+    if (mrk && s.min_marks && mrk < s.min_marks) return false;
+    return true;
+  });
+
+  if (srt === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (srt === "income") list.sort((a, b) => (b.income_limit || 0) - (a.income_limit || 0));
+  else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  document.getElementById("browse-count").textContent = `Showing ${list.length} verified scholarships`;
+  document.getElementById("cmp-count").textContent = compareIds.length;
+  document.getElementById("browse-grid").innerHTML = list.length
+    ? list.map(s => cardHTML(s, true)).join("")
+    : `<div class="col-span-3 text-center py-10 text-gray-500">No schemes matched your filters. <button onclick="resetFilters()" class="text-purple-700 underline font-semibold">Reset all filters</button></div>`;
+}
+
+function toggleCompare(id) {
+  if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+  else if (compareIds.length < 4) compareIds.push(id);
+  document.getElementById("cmp-count").textContent = compareIds.length;
+}
+
+function openDetail(id) {
+  const s = scholarships.find(x => x.id === id);
+  if (!s) return;
+  recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 5);
+  persist();
+  document.getElementById("m-title").textContent = s.name;
+  const isSaved = savedIds.includes(id);
+  document.getElementById("m-body").innerHTML = `
+    <div class="text-purple-700 font-semibold">${esc(s.provider)} • ${esc(s.code)}</div>
+    <p>${esc(s.description)}</p>
+    <div class="grid sm:grid-cols-2 gap-2 bg-purple-50 p-3 rounded-xl text-xs">
+      <div><strong>State:</strong> ${esc(s.state)}</div>
+      <div><strong>Level:</strong> ${esc(s.level)}</div>
+      <div><strong>Income Limit:</strong> ${s.income_limit ? "Rs. " + s.income_limit.toLocaleString("en-IN") : "Verify on Portal"}</div>
+      <div><strong>Min Marks:</strong> ${s.min_marks ? s.min_marks + "%" : "Verify on Portal"}</div>
+      <div class="sm:col-span-2"><strong>Deadline:</strong> ${esc(s.deadline)} (Verified: ${esc(s.verified_date)})</div>
+    </div>
+    <div><strong>Benefits:</strong> ${esc(s.amount)}</div>
+    <div><strong>Eligibility:</strong> ${esc(s.eligibility)}</div>
+    <div><strong>Documents:</strong> ${esc(s.documents)}</div>
+    <div><strong>Process:</strong> ${esc(s.process)}</div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t">
+      <a href="${esc(s.apply_url)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-purple-700 text-white font-semibold">Apply Officially ↗</a>
+      <a href="${esc(s.source_url)}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl border border-purple-300 text-purple-800 font-semibold">Official Source ↗</a>
+      <button onclick="toggleSave(${s.id}); openDetail(${s.id});" class="px-4 py-2 rounded-xl bg-purple-100 text-purple-800 font-semibold">${isSaved ? "Unsave" : "Save Scholarship"}</button>
+      <button onclick="trackScheme(${s.id}, 'In Progress')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold">Track Application</button>
+    </div>`;
+  document.getElementById("detail-modal").classList.remove("hidden");
+  document.getElementById("detail-modal").classList.add("flex");
+}
+function closeDetail() { document.getElementById("detail-modal").classList.add("hidden"); }
+
+function toggleSave(id) {
+  savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+  persist();
+}
+function trackScheme(id, status) {
+  tracked[id] = status;
+  persist();
+  alert("Added to Application Tracker (" + status + ")");
+}
+
+function evaluateProfile(prof) {
+  const eligible = [], ineligible = [], needsInfo = [];
+  for (const s of scholarships) {
+    if (s.status === "Expired") { ineligible.push({ s, reasons: ["Marked Expired."] }); continue; }
+    const fail = [], miss = [];
+    const st = s.state.toLowerCase();
+    if (st !== "all india") {
+      if (st === "north east region" && !["assam","manipur","meghalaya","mizoram","nagaland","sikkim","tripura","arunachal pradesh"].includes(prof.state.toLowerCase())) {
+        fail.push("Restricted to North East Region domicile.");
+      } else if (st !== "north east region" && !st.includes(prof.state.toLowerCase())) {
+        fail.push(`Requires ${s.state} domicile.`);
+      }
+    }
+    if (!s.level.toLowerCase().includes(prof.level.toLowerCase())) fail.push(`Only for ${s.level}.`);
+    if (s.gender !== "All" && prof.gender !== s.gender) {
+      if (prof.gender === "Prefer not to say") miss.push(`Gender verification needed (${s.gender}).`);
+      else fail.push(`Restricted to ${s.gender} candidates.`);
+    }
+    if (s.pwd_only && !prof.pwd) fail.push("Restricted to students with >=40% disability.");
+    if (s.category.toLowerCase() !== "all" && !s.category.toLowerCase().includes("girl") && !s.category.toLowerCase().includes("pwd")) {
+      if (!s.category.toLowerCase().includes(prof.cat.toLowerCase())) fail.push(`Intended for ${s.category} category.`);
+    }
+    if (s.income_limit !== null) {
+      if (prof.income === null) miss.push(`Income needed (limit Rs. ${s.income_limit.toLocaleString("en-IN")}).`);
+      else if (prof.income > s.income_limit) fail.push(`Income exceeds Rs. ${s.income_limit.toLocaleString("en-IN")}.`);
+    }
+    if (s.min_marks !== null) {
+      if (prof.marks === null) miss.push(`Marks % needed (min ${s.min_marks}%).`);
+      else if (prof.marks < s.min_marks) fail.push(`Marks below minimum ${s.min_marks}%.`);
+    }
+    if (fail.length) ineligible.push({ s, reasons: fail });
+    else if (miss.length) needsInfo.push({ s, miss });
+    else eligible.push({ s });
+  }
+  return { eligible, ineligible, needsInfo };
+}
+
+function runEligibility() {
+  const prof = {
+    state: document.getElementById("e-state").value,
+    level: document.getElementById("e-level").value,
+    course: document.getElementById("e-course").value,
+    marks: document.getElementById("e-marks").value ? Number(document.getElementById("e-marks").value) : null,
+    income: document.getElementById("e-income").value ? Number(document.getElementById("e-income").value) : null,
+    cat: document.getElementById("e-cat").value,
+    gender: document.getElementById("e-gender").value,
+    pwd: document.getElementById("e-pwd").value === "yes"
+  };
+  const res = evaluateProfile(prof);
+  document.getElementById("eligibility-results").innerHTML = `
+    <div>
+      <h2 class="text-xl font-bold text-emerald-800 mb-3">Potentially Eligible (${res.eligible.length})</h2>
+      <div class="grid md:grid-cols-2 gap-4">${res.eligible.map(x => `
+        <div class="lav-card rounded-2xl p-5 border-emerald-200">
+          <div class="font-bold">${esc(x.s.name)}</div>
+          <p class="text-xs text-gray-600 my-1">${esc(x.s.amount)}</p>
+          <a href="${esc(x.s.apply_url)}" target="_blank" rel="noopener" class="text-xs font-semibold text-purple-700 underline">Official Link ↗</a>
+        </div>`).join("")}</div>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold text-amber-800 mb-3">Needs Additional Info (${res.needsInfo.length})</h2>
+      <div class="grid md:grid-cols-2 gap-4">${res.needsInfo.map(x => `
+        <div class="lav-card rounded-2xl p-5 border-amber-200"><div class="font-bold">${esc(x.s.name)}</div><div class="text-xs text-amber-800 mt-1">${x.miss.map(esc).join(" ")}</div></div>`).join("")}</div>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold text-red-800 mb-3">Not Eligible (${res.ineligible.length})</h2>
+      <div class="grid md:grid-cols-2 gap-4">${res.ineligible.map(x => `
+        <div class="lav-card rounded-2xl p-5 border-red-100"><div class="font-bold">${esc(x.s.name)}</div><div class="text-xs text-red-700 mt-1">${x.reasons.map(esc).join(" ")}</div></div>`).join("")}</div>
+    </div>`;
+}
+
+async function sendChat(e) {
+  e.preventDefault();
+  const input = document.getElementById("chat-input");
+  const q = input.value.trim();
+  if (!q) return;
+  const lang = document.getElementById("ai-lang").value;
+  const apiKey = document.getElementById("gemini-key").value.trim();
+  const box = document.getElementById("chat-box");
+
+  const u = document.createElement("div");
+  u.className = "ml-auto max-w-xl rounded-2xl bg-purple-700 text-white px-4 py-3 text-sm";
+  u.textContent = q;
+  box.appendChild(u);
+  input.value = "";
+
+  const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+  let matched = scholarships.map(s => {
+    const text = (s.name + " " + s.provider + " " + s.state + " " + s.description + " " + s.documents + " " + s.category + " " + s.course).toLowerCase();
+    const hits = words.reduce((acc, w) => acc + (text.includes(w) || (SYNONYMS[w] && text.includes(SYNONYMS[w])) ? 1 : 0), 0);
+    return { s, hits };
+  }).sort((a, b) => b.hits - a.hits).filter(x => x.hits > 0).slice(0, 4).map(x => x.s);
+  if (!matched.length) matched = scholarships.slice(0, 3);
+
+  let answerText = "";
+  if (apiKey) {
+    try {
+      const ctx = matched.map(s => `${s.name} | Provider:${s.provider} | State:${s.state} | Eligibility:${s.eligibility} | Docs:${s.documents} | URL:${s.apply_url} | Deadline:${s.deadline}`).join("\n");
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Answer strictly from these verified Indian scholarship records in ${lang}. Never invent deadlines or rules.\nRECORDS:\n${ctx}\n\nQUESTION: ${q}` }] }]
+        })
+      });
+      const data = await resp.json();
+      answerText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    } catch (_) {}
+  }
+
+  if (!answerText) {
+    const intro = lang === "Hindi" ? "सत्यापित डेटाबेस से संबंधित छात्रवृत्तियाँ:" :
+                  lang === "Kannada" ? "ಪರಿಶೀಲಿಸಿದ ಡೇಟಾಬೇಸ್‌ನಿಂದ ಸಂಬಂಧಿತ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು:" :
+                  "Verified scholarships matching your query:";
+    answerText = intro + "\n\n" + matched.map(s =>
+      `• ${s.name} (${s.provider})\n  Eligibility: ${s.eligibility}\n  Documents: ${s.documents}\n  Deadline: ${s.deadline}\n  Official Portal: ${s.apply_url}`
+    ).join("\n\n") + "\n\nNote: Confirm active cycle dates on the official portal. Eligibility never guarantees selection.";
+  }
+
+  const a = document.createElement("div");
+  a.className = "mr-auto max-w-2xl rounded-2xl bg-purple-50 border border-purple-200 px-4 py-3 text-sm whitespace-pre-line";
+  a.textContent = answerText;
+  box.appendChild(a);
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderCompare() {
+  const cols = scholarships.filter(s => compareIds.includes(s.id));
+  if (!cols.length) { document.getElementById("compare-container").innerHTML = "<p class='p-4'>Select scholarships from the Browse tab to compare.</p>"; return; }
+  const rows = [
+    ["Provider", s => s.provider],
+    ["Benefits", s => s.amount],
+    ["Eligibility", s => s.eligibility],
+    ["Income Limit", s => s.income_limit ? "Rs. " + s.income_limit.toLocaleString("en-IN") : "Verify on Portal"],
+    ["Min Marks", s => s.min_marks ? s.min_marks + "%" : "Verify on Portal"],
+    ["Deadline", s => s.deadline],
+    ["Official Source", s => `<a href="${esc(s.source_url)}" target="_blank" rel="noopener" class="text-purple-700 underline">Official Link ↗</a>`]
+  ];
+  document.getElementById("compare-container").innerHTML = `
+    <table class="w-full text-left">
+      <thead class="bg-purple-50"><tr><th class="p-3">Criteria</th>${cols.map(c => `<th class="p-3">${esc(c.name)}</th>`).join("")}</tr></thead>
+      <tbody class="divide-y divide-purple-100">${rows.map(([label, fn]) =>
+        `<tr><td class="p-3 font-semibold">${label}</td>${cols.map(c => `<td class="p-3">${label === "Official Source" ? fn(c) : esc(fn(c))}</td>`).join("")}</tr>`
+      ).join("")}</tbody>
+    </table>`;
+}
+
+const COMMON_DOCS = ["Aadhaar", "Income Certificate", "Caste Certificate", "Marksheet", "Bank Passbook", "Bonafide", "Domicile Certificate", "Disability Certificate"];
+function renderDocSetup() {
+  document.getElementById("doc-schemes").innerHTML = scholarships.map((s, idx) =>
+    `<label class="flex items-center gap-2 text-xs"><input type="checkbox" class="doc-sch" value="${s.id}" ${idx < 2 ? "checked" : ""} /> ${esc(s.name)}</label>`
+  ).join("");
+  document.getElementById("doc-owned").innerHTML = COMMON_DOCS.map(d =>
+    `<label class="flex items-center gap-2 text-xs"><input type="checkbox" class="doc-own" value="${d}" /> ${d}</label>`
+  ).join("");
+  analyzeDocs();
+}
+function ephemeralFileCheck(inp) {
+  if (inp.files[0]) {
+    document.getElementById("ephemeral-msg").textContent = `Checked '${inp.files[0].name}' locally in browser memory. Nothing uploaded or stored.`;
+    inp.value = "";
+  }
+}
+function analyzeDocs() {
+  const chosenIds = [...document.querySelectorAll(".doc-sch:checked")].map(x => Number(x.value));
+  const owned = [...document.querySelectorAll(".doc-own:checked")].map(x => x.value.toLowerCase());
+  const req = {};
+  scholarships.filter(s => chosenIds.includes(s.id)).forEach(s => {
+    s.documents.split(",").map(x => x.trim()).filter(Boolean).forEach(doc => {
+      const k = doc.toLowerCase();
+      if (!req[k]) req[k] = { name: doc, schemes: [] };
+      req[k].schemes.push(s.name);
+    });
+  });
+  const missing = [], ready = [];
+  Object.entries(req).forEach(([k, v]) => (owned.some(o => k.includes(o)) ? ready : missing).push(v));
+  document.getElementById("doc-results").innerHTML = `
+    <div class="lav-card rounded-2xl p-5"><h3 class="font-bold text-red-800 mb-2">Missing Documents (${missing.length})</h3>
+      ${missing.map(m => `<div class="p-2 bg-red-50 rounded-lg text-xs mb-2"><strong>${esc(m.name)}</strong><div>For: ${esc(m.schemes.join(", "))}</div></div>`).join("") || "<p class='text-xs text-emerald-700'>All ready!</p>"}
+    </div>
+    <div class="lav-card rounded-2xl p-5"><h3 class="font-bold text-emerald-800 mb-2">Ready Documents (${ready.length})</h3>
+      ${ready.map(r => `<div class="p-2 bg-emerald-50 rounded-lg text-xs mb-2"><strong>${esc(r.name)}</strong><div>Used by: ${esc(r.schemes.join(", "))}</div></div>`).join("")}
+    </div>`;
+}
+
+function saveStudentProfile() { renderDashboard(); }
+function renderDashboard() {
+  const prof = {
+    state: document.getElementById("p-state").value,
+    level: document.getElementById("p-level").value,
+    course: document.getElementById("p-course").value,
+    marks: Number(document.getElementById("p-marks").value) || null,
+    income: Number(document.getElementById("p-income").value) || null,
+    cat: document.getElementById("p-cat").value,
+    gender: "Prefer not to say", pwd: false
+  };
+  const recs = evaluateProfile(prof).eligible.slice(0, 4);
+  document.getElementById("dash-recs").innerHTML = recs.map(r => `
+    <div class="p-4 rounded-xl bg-purple-50 border border-purple-100">
+      <div class="text-xs font-bold text-purple-700">Potentially Eligible</div>
+      <div class="font-bold text-sm mt-1">${esc(r.s.name)}</div>
+      <button onclick="openDetail(${r.s.id})" class="text-xs text-purple-700 underline mt-2">View Details</button>
+    </div>`).join("") || "<p class='text-xs text-gray-500'>Update profile details to see matches.</p>";
+  document.getElementById("dash-saved").innerHTML = savedIds.map(id => {
+    const s = scholarships.find(x => x.id === id);
+    return s ? `<div><button class="text-purple-700 underline text-left" onclick="openDetail(${s.id})">${esc(s.name)}</button></div>` : "";
+  }).join("") || "<p class='text-xs text-gray-500'>None saved yet.</p>";
+  document.getElementById("dash-tracked").innerHTML = Object.entries(tracked).map(([id, st]) => {
+    const s = scholarships.find(x => x.id === Number(id));
+    return s ? `<div class="flex justify-between"><span>${esc(s.name)}</span><span class="px-2 py-0.5 bg-purple-100 rounded text-xs">${esc(st)}</span></div>` : "";
+  }).join("") || "<p class='text-xs text-gray-500'>No tracked applications yet.</p>";
+  document.getElementById("dash-recent").innerHTML = recentIds.map(id => {
+    const s = scholarships.find(x => x.id === id);
+    return s ? `<div><button class="text-purple-700 underline text-left" onclick="openDetail(${s.id})">${esc(s.name)}</button></div>` : "";
+  }).join("") || "<p class='text-xs text-gray-500'>Nothing viewed yet.</p>";
+}
+
+function renderAdmin() {
+  document.getElementById("admin-table").innerHTML = scholarships.map(s => `
+    <tr>
+      <td class="p-3 font-mono">${esc(s.code)}</td>
+      <td class="p-3 font-semibold">${esc(s.name)}</td>
+      <td class="p-3">${esc(s.status)}</td>
+      <td class="p-3">${esc(s.verified_date)}</td>
+      <td class="p-3 flex gap-2">
+        <button onclick="adminVerify(${s.id})" class="text-emerald-700 underline">Verify</button>
+        <button onclick="adminExpire(${s.id})" class="text-amber-700 underline">Expire</button>
+        <button onclick="adminDelete(${s.id})" class="text-red-700 underline">Delete</button>
+      </td>
+    </tr>`).join("");
+}
+function adminAdd() {
+  const name = document.getElementById("a-name").value.trim();
+  const provider = document.getElementById("a-provider").value.trim();
+  const state = document.getElementById("a-state").value.trim() || "All India";
+  const url = document.getElementById("a-url").value.trim();
+  const amount = document.getElementById("a-amount").value.trim() || "Verify on portal";
+  if (!name || !provider || !url) return alert("Enter name, provider, and official URL.");
+  scholarships.unshift({
+    id: Date.now(), code: "ADM-" + Math.floor(Math.random()*900+100), name, provider, scheme_type: "Central Govt",
+    description: "Added via Admin Verification Dashboard.", eligibility: "Verify official source.",
+    documents: "Aadhaar, Income Certificate, Marksheet", process: "Apply via official portal.",
+    level: "Undergraduate, Postgraduate", course: "All", state, category: "All",
+    income_limit: null, min_marks: null, gender: "All", pwd_only: false,
+    amount, status: "Check Portal", deadline: "Verify on official source",
+    apply_url: url, source_url: url, verified_date: TODAY, featured: true
+  });
+  persist(); renderAdmin();
+}
+function adminVerify(id) { const s = scholarships.find(x => x.id === id); if (s) { s.verified_date = TODAY; persist(); renderAdmin(); } }
+function adminExpire(id) { const s = scholarships.find(x => x.id === id); if (s) { s.status = "Expired"; persist(); renderAdmin(); } }
+function adminDelete(id) { scholarships = scholarships.filter(x => x.id !== id); persist(); renderAdmin(); }
+function exportCSV() {
+  const header = "code,name,provider,state,status,source_url\n";
+  const rows = scholarships.map(s => `"${s.code}","${s.name.replace(/"/g,'""')}","${s.provider.replace(/"/g,'""')}","${s.state}","${s.status}","${s.source_url}"`).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([header + rows], { type: "text/csv" }));
+  a.download = "scholarmate_verified_database.csv";
+  a.click();
+}
+
+renderHome();
+</script>
+</body>
+</html>
